@@ -10,7 +10,10 @@ from flask_wtf.csrf import CSRFProtect
 from werkzeug.serving import make_server
 
 from controllers.auth import auth, require_login
+from controllers.clients import clients
+from controllers.products import products
 from db import init_app
+from models.products import format_price
 
 
 ROOT = Path(__file__).resolve().parent
@@ -43,7 +46,10 @@ def create_app(config_overrides=None, config_path=None):
     init_app(app)
     CSRFProtect(app)
     app.register_blueprint(auth)
+    app.register_blueprint(clients)
+    app.register_blueprint(products)
     app.before_request(require_login)
+    app.jinja_env.filters["brl"] = format_price
 
     @app.get("/")
     def index():

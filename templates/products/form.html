@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% from "partials/fields.html" import field %}
+{% block title %}{{ 'Editar produto ou serviço' if editing else 'Novo produto ou serviço' }}{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <a href="{{ url_for('products.index') }}" class="text-sm font-semibold text-blue-700 hover:text-blue-800">← Voltar para produtos e serviços</a>
+  <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">{{ 'Editar produto ou serviço' if editing else 'Novo produto ou serviço' }}</h1>
+  <p class="mt-2 text-sm text-slate-500">Informe um preço em reais, como 150,00. Não use separador de milhar.</p>
+</div>
+<form method="post" class="max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+  {{ form.hidden_tag() }}
+  <div class="grid gap-5 sm:grid-cols-2">
+    {{ field(form.name, 'Nome do produto ou serviço *') }}
+    <div>
+      {{ field(form.unit_price, '150,00 *') }}
+      <p class="mt-2 text-xs text-slate-500">Use vírgula ou ponto para os centavos.</p>
+    </div>
+  </div>
+  <div class="mt-5">{{ field(form.description, 'Descreva o produto ou serviço *', 4) }}</div>
+  <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-6">
+    <button type="submit" class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">{{ 'Salvar alterações' if editing else 'Cadastrar item' }}</button>
+    <a href="{{ url_for('products.index') }}" class="rounded-xl px-5 py-3 text-sm font-medium text-slate-600 hover:bg-slate-100">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

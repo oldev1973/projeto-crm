@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}Clientes{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">Cadastros</p>
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">Clientes</h1>
+    <p class="mt-2 text-sm text-slate-500">Organize seus contatos em um só lugar.</p>
+  </div>
+  <a href="{{ url_for('clients.create') }}" class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700">Novo cliente</a>
+</div>
+<form method="get" action="{{ url_for('clients.index') }}" class="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row">
+  <label for="client-search" class="sr-only">Pesquisar cliente por nome</label>
+  <input id="client-search" type="search" name="q" value="{{ search }}" placeholder="Pesquisar por nome" class="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+  <button type="submit" class="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700">Pesquisar</button>
+  {% if search %}<a href="{{ url_for('clients.index') }}" class="rounded-xl px-5 py-3 text-center text-sm font-medium text-slate-600 hover:bg-slate-100">Limpar</a>{% endif %}
+</form>
+{% if clients %}
+<div class="grid gap-4 lg:grid-cols-2">
+  {% for client in clients %}
+  <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <div class="flex items-start gap-4">
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-700" aria-hidden="true">{{ client['name'][:1]|upper }}</div>
+      <div class="min-w-0 flex-1">
+        <h2 class="break-words text-lg font-semibold text-slate-900">{{ client['name'] }}</h2>
+        {% if client['company'] %}<p class="mt-1 break-words text-sm text-slate-500">{{ client['company'] }}</p>{% endif %}
+      </div>
+    </div>
+    <dl class="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm">
+      <div class="flex flex-wrap gap-2"><dt class="font-medium text-slate-500">E-mail:</dt><dd class="break-all text-slate-700">{{ client['email'] }}</dd></div>
+      <div class="flex flex-wrap gap-2"><dt class="font-medium text-slate-500">Telefone:</dt><dd class="text-slate-700">{{ client['phone'] }}</dd></div>
+      {% if client['notes'] %}<div><dt class="font-medium text-slate-500">Observações:</dt><dd class="mt-1 whitespace-pre-wrap break-words text-slate-700">{{ client['notes'] }}</dd></div>{% endif %}
+    </dl>
+    <div class="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
+      <a href="{{ url_for('clients.edit', client_id=client['id']) }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">Editar</a>
+      <form method="post" action="{{ url_for('clients.delete', client_id=client['id']) }}" data-confirm="Excluir este cliente? Esta ação não pode ser desfeita.">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="rounded-lg px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">Excluir</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+  <h2 class="text-lg font-semibold text-slate-900">{{ 'Nenhum cliente encontrado' if search else 'Nenhum cliente cadastrado' }}</h2>
+  <p class="mt-2 text-sm text-slate-500">{{ 'Tente pesquisar por outro nome.' if search else 'Cadastre seu primeiro cliente para começar.' }}</p>
+</div>
+{% endif %}
+{% endblock %}

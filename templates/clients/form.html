@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% from "partials/fields.html" import field %}
+{% block title %}{{ 'Editar cliente' if editing else 'Novo cliente' }}{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <a href="{{ url_for('clients.index') }}" class="text-sm font-semibold text-blue-700 hover:text-blue-800">← Voltar para clientes</a>
+  <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">{{ 'Editar cliente' if editing else 'Novo cliente' }}</h1>
+  <p class="mt-2 text-sm text-slate-500">Preencha os dados de contato. Os campos com * são obrigatórios.</p>
+</div>
+<form method="post" class="max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+  {{ form.hidden_tag() }}
+  <div class="grid gap-5 sm:grid-cols-2">
+    {{ field(form.name, 'Nome completo *') }}
+    {{ field(form.company, 'Empresa') }}
+    {{ field(form.email, 'nome@empresa.com *') }}
+    {{ field(form.phone, '(11) 99999-9999 *') }}
+  </div>
+  <div class="mt-5">{{ field(form.notes, 'Informações adicionais', 4) }}</div>
+  <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-6">
+    <button type="submit" class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">{{ 'Salvar alterações' if editing else 'Cadastrar cliente' }}</button>
+    <a href="{{ url_for('clients.index') }}" class="rounded-xl px-5 py-3 text-sm font-medium text-slate-600 hover:bg-slate-100">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% macro field(control, placeholder='', rows=0) %}
+<div>
+  {{ control.label(class="mb-2 block text-sm font-medium text-slate-700") }}
+  {% if rows %}
+    {{ control(class="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100", placeholder=placeholder, rows=rows) }}
+  {% else %}
+    {{ control(class="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100", placeholder=placeholder) }}
+  {% endif %}
+  {% if control.errors %}
+    <ul class="mt-2 space-y-1 text-sm text-red-700" role="alert">
+      {% for error in control.errors %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endmacro %}

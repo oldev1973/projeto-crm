@@ -18,3 +18,9 @@ if (menuToggle && sidebar && overlay) {
     if (event.key === "Escape") setMenuOpen(false);
   });
 }
+
+document.querySelectorAll("form[data-confirm]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+  });
+});
