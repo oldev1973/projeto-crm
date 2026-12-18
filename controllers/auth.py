@@ -27,7 +27,8 @@ def require_login():
             "SELECT id, username FROM users WHERE id = ?", (user_id,)
         ).fetchone()
     if g.user is None:
-        session.clear()
+        if user_id is not None:
+            session.pop("user_id", None)
         return redirect(url_for("auth.login"))
     return None
 

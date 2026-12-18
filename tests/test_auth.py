@@ -69,6 +69,19 @@ class AuthTests(unittest.TestCase):
             400,
         )
 
+    def test_visiting_home_before_login_does_not_invalidate_form(self):
+        token = csrf_token(self.client.get("/login"))
+        self.assertEqual(self.client.get("/").status_code, 302)
+        response = self.client.post(
+            "/login",
+            data={
+                "username": "admin",
+                "password": self.app.config["ADMIN_PASSWORD"],
+                "csrf_token": token,
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+
     def test_login_page_has_mobile_layout_and_static_assets(self):
         response = self.client.get("/login")
         html = response.get_data(as_text=True)
