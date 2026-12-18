@@ -1,0 +1,4 @@
+#sidebar { transition: transform 180ms ease; }
+@media (max-width: 1023px) {
+  #sidebar.sidebar-closed { transform: translateX(-100%); }
+}

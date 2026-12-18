@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">Visão geral</p>
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900">Bem-vindo ao seu CRM</h1>
+  <p class="mt-2 text-slate-500">Acompanhe seus clientes, produtos e orçamentos neste espaço.</p>
+</div>
+<section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="workspace-title">
+  <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 11 14l4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/></svg>
+  </div>
+  <h2 id="workspace-title" class="text-xl font-semibold text-slate-900">Seu espaço de trabalho está pronto</h2>
+  <p class="mt-2 max-w-xl text-sm leading-6 text-slate-500">Os cadastros e orçamentos aparecerão aqui quando estiverem disponíveis.</p>
+</section>
+{% endblock %}

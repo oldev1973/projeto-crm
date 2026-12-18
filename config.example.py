@@ -13,6 +13,5 @@ COMPANY_ADDRESS = "Rua Exemplo, 100 - São Paulo/SP"
 COMPANY_LOGO = ""
 
 DATABASE = str(Path(__file__).resolve().parent / "crm.sqlite3")
-HOST = "127.0.0.1"
 PORT = 5000
 AUTO_OPEN_BROWSER = True

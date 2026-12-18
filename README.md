@@ -1,6 +1,6 @@
 # CRM de Orçamentos e Propostas
 
-Aplicativo local em Python e Flask. Esta é a Fase 1: estrutura, configuração e banco SQLite. Login, cadastros, orçamentos e PDF serão adicionados nas fases seguintes.
+Aplicativo local em Python e Flask. A interface de login já está disponível. Cadastros, orçamentos e PDF serão adicionados nas próximas fases.
 
 ## Preparar no Windows
 
@@ -14,12 +14,14 @@ python -m venv .venv
 
 Na primeira execução, o aplicativo cria `config.py` com uma senha aleatória para `admin` e uma chave de sessão. Abra esse arquivo para consultar a senha. Ele também cria `crm.sqlite3` com as tabelas e o administrador. Ambos ficam somente neste computador e são excluídos dos commits pelo `.gitignore`.
 
-Depois de preparar o ambiente virtual, é possível ativá-lo e usar `python app.py`. Para encerrar, volte à janela do terminal e pressione Ctrl+C. A tela de login e a abertura automática do navegador serão implementadas na Fase 2.
+O navegador abre automaticamente na tela de login. Entre com `admin` e a senha de `config.py`. Se preferir abrir o navegador manualmente, altere `AUTO_OPEN_BROWSER` para `False` nesse arquivo. Para encerrar, volte à janela do terminal e pressione Ctrl+C.
 
-## Verificação da Fase 1
+Depois de ativar o ambiente virtual, você pode iniciar o aplicativo com `python app.py`. O sistema atende somente conexões do próprio computador e não usa o modo de depuração.
+
+## Verificação
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-SQLite faz parte da biblioteca padrão do Python. Git é um programa separado e não consta do `requirements.txt`.
+SQLite faz parte da biblioteca padrão do Python. Git é um programa separado e não consta do `requirements.txt`. O estilo usa Tailwind via CDN e precisa de internet para carregar.

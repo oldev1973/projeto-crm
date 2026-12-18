@@ -1,11 +1,15 @@
-"""Entrada do CRM. Nesta fase, prepara configuração e banco."""
+"""Entrada do CRM local."""
 
 import secrets
+import webbrowser
 from pathlib import Path
 from runpy import run_path
 
-from flask import Flask
+from flask import Flask, render_template
+from flask_wtf.csrf import CSRFProtect
+from werkzeug.serving import make_server
 
+from controllers.auth import auth, require_login
 from db import init_app
 
 
@@ -37,19 +41,32 @@ def create_app(config_overrides=None, config_path=None):
     if config_overrides:
         app.config.update(config_overrides)
     init_app(app)
+    CSRFProtect(app)
+    app.register_blueprint(auth)
+    app.before_request(require_login)
 
     @app.get("/")
     def index():
-        return "CRM preparado. A tela de login será adicionada na Fase 2."
+        return render_template("dashboard.html")
 
     return app
 
 
+def serve_application(application, server_factory=None, browser_open=None):
+    """Escuta apenas no computador local e abre uma única aba quando configurado."""
+    server_factory = server_factory or make_server
+    browser_open = browser_open or webbrowser.open
+    host = "127.0.0.1"
+    server = server_factory(host, application.config["PORT"], application)
+    try:
+        if application.config["AUTO_OPEN_BROWSER"] and not application.config["TESTING"]:
+            browser_open(
+                f"http://{host}:{application.config['PORT']}/"
+            )
+        server.serve_forever()
+    finally:
+        server.server_close()
+
+
 if __name__ == "__main__":
-    application = create_app()
-    application.run(
-        host=application.config["HOST"],
-        port=application.config["PORT"],
-        debug=False,
-        use_reloader=False,
-    )
+    serve_application(create_app())
