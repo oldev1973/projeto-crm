@@ -1,9 +1,18 @@
 """Orçamentos, instantâneos dos dados e indicadores."""
 
+from datetime import datetime, timezone
+
 from db import get_db
 
 
 STATUSES = ("Enviado", "Aprovado", "Recusado")
+
+
+def format_local_date(value):
+    if not value:
+        return ""
+    created_utc = datetime.fromisoformat(value).replace(tzinfo=timezone.utc)
+    return created_utc.astimezone().strftime("%d/%m/%Y")
 
 
 class QuoteInputError(ValueError):

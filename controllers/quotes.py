@@ -1,6 +1,6 @@
 """Criação, consulta e mudança de status dos orçamentos."""
 
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for
 
 from models.clients import get_client, list_clients
 from models.products import list_products
@@ -14,6 +14,7 @@ from models.quotes import (
     list_quotes,
     update_quote_status,
 )
+from pdf.generator import build_quote_pdf
 
 
 quotes = Blueprint("quotes", __name__, url_prefix="/orcamentos")
@@ -94,6 +95,28 @@ def detail(quote_id):
         abort(404)
     return render_template(
         "quotes/detail.html", quote=quote, items=get_quote_items(quote_id), statuses=STATUSES
+    )
+
+
+@quotes.get("/<int:quote_id>/pdf")
+def download_pdf(quote_id):
+    quote = get_quote(quote_id)
+    if quote is None:
+        abort(404)
+    company = {
+        key: current_app.config.get(key)
+        for key in (
+            "COMPANY_NAME", "COMPANY_EMAIL", "COMPANY_PHONE",
+            "COMPANY_ADDRESS", "COMPANY_LOGO",
+        )
+    }
+    company["PROJECT_ROOT"] = current_app.root_path
+    document = build_quote_pdf(quote, get_quote_items(quote_id), company)
+    return send_file(
+        document,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=f"orcamento-{quote_id}.pdf",
     )
 
 

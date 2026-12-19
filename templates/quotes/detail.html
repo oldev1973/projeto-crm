@@ -8,13 +8,16 @@
     <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Orçamento #{{ quote['id'] }}</h1>
     <p class="mt-2 text-sm text-slate-500">Criado em {{ quote['created_at'] | date_br }}</p>
   </div>
-  {{ badge(quote['status']) }}
+  <div class="flex flex-wrap items-center gap-3">
+    {{ badge(quote['status']) }}
+    <a href="{{ url_for('quotes.download_pdf', quote_id=quote['id']) }}" class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">Gerar PDF</a>
+  </div>
 </div>
 <div class="grid gap-6 lg:grid-cols-3">
-  <div class="space-y-6 lg:col-span-2">
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+  <div class="min-w-0 space-y-6 lg:col-span-2">
+    <section class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <h2 class="mb-5 text-lg font-semibold text-slate-900">Itens do orçamento</h2>
-      <div class="overflow-x-auto">
+      <div class="max-w-full overflow-x-auto">
         <table class="w-full min-w-[560px] text-left text-sm">
           <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><tr><th class="pb-3 font-semibold">Item</th><th class="pb-3 text-right font-semibold">Qtd.</th><th class="pb-3 text-right font-semibold">Unitário</th><th class="pb-3 text-right font-semibold">Subtotal</th></tr></thead>
           <tbody>
