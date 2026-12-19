@@ -1,0 +1,20 @@
+{% macro row(data, products) %}
+<div class="quote-row grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[minmax(0,1fr)_110px_110px_auto] sm:items-end" data-quote-row>
+  <div>
+    <label class="mb-2 block text-sm font-medium text-slate-700">Produto ou serviço</label>
+    <select name="product_id" required data-product-select class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+      <option value="">Selecione um item</option>
+      {% for product in products %}<option value="{{ product['id'] }}" data-price="{{ product['unit_price_cents'] }}" {% if data.product_id|string == product['id']|string %}selected{% endif %}>{{ product['name'] }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="mb-2 block text-sm font-medium text-slate-700">Quantidade</label>
+    <input type="number" name="quantity" min="1" max="10000" step="1" required value="{{ data.quantity }}" data-quantity class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+  </div>
+  <div>
+    <span class="mb-2 block text-sm font-medium text-slate-700">Subtotal</span>
+    <span class="block py-3 font-semibold text-slate-900" data-line-total>R$ 0,00</span>
+  </div>
+  <button type="button" data-remove-row class="rounded-xl px-3 py-3 text-sm font-semibold text-red-700 hover:bg-red-50">Remover</button>
+</div>
+{% endmacro %}

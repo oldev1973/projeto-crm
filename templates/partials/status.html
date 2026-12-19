@@ -1,0 +1,5 @@
+{% macro badge(status) %}
+  {% set color = {'Enviado': 'bg-blue-50 text-blue-700 ring-blue-200', 'Aprovado': 'bg-emerald-50 text-emerald-700 ring-emerald-200', 'Recusado': 'bg-red-50 text-red-700 ring-red-200'}[status] %}
+  {% set icon = {'Enviado': '✉', 'Aprovado': '✓', 'Recusado': '✕'}[status] %}
+  <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ring-1 {{ color }}"><span aria-hidden="true">{{ icon }}</span>{{ status }}</span>
+{% endmacro %}

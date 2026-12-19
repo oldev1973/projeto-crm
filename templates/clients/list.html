@@ -32,6 +32,7 @@
       {% if client['notes'] %}<div><dt class="font-medium text-slate-500">Observações:</dt><dd class="mt-1 whitespace-pre-wrap break-words text-slate-700">{{ client['notes'] }}</dd></div>{% endif %}
     </dl>
     <div class="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
+      <a href="{{ url_for('quotes.client_history', client_id=client['id']) }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Histórico</a>
       <a href="{{ url_for('clients.edit', client_id=client['id']) }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">Editar</a>
       <form method="post" action="{{ url_for('clients.delete', client_id=client['id']) }}" data-confirm="Excluir este cliente? Esta ação não pode ser desfeita.">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

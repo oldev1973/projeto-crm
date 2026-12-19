@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% from "partials/status.html" import badge %}
+{% block title %}Orçamentos{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">Propostas</p>
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">Orçamentos</h1>
+    <p class="mt-2 text-sm text-slate-500">Consulte todas as propostas criadas.</p>
+  </div>
+  <a href="{{ url_for('quotes.create') }}" class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">Novo orçamento</a>
+</div>
+{% if quotes %}
+<div class="space-y-3">
+  {% for quote in quotes %}
+  <a href="{{ url_for('quotes.detail', quote_id=quote['id']) }}" class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Orçamento #{{ quote['id'] }} · {{ quote['created_at'] | date_br }}</p>
+      <h2 class="mt-1 text-lg font-semibold text-slate-900">{{ quote['client_name'] }}</h2>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">{{ badge(quote['status']) }}<strong class="text-lg text-slate-900">R$ {{ quote['total_cents'] | brl }}</strong></div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+  <h2 class="text-lg font-semibold text-slate-900">Nenhum orçamento criado</h2>
+  <p class="mt-2 text-sm text-slate-500">Crie seu primeiro orçamento para acompanhar as propostas aqui.</p>
+</div>
+{% endif %}
+{% endblock %}

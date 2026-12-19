@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% from "partials/status.html" import badge %}
+{% block title %}Orçamento #{{ quote['id'] }}{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <a href="{{ url_for('quotes.index') }}" class="text-sm font-semibold text-blue-700 hover:text-blue-800">← Voltar para orçamentos</a>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Orçamento #{{ quote['id'] }}</h1>
+    <p class="mt-2 text-sm text-slate-500">Criado em {{ quote['created_at'] | date_br }}</p>
+  </div>
+  {{ badge(quote['status']) }}
+</div>
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="space-y-6 lg:col-span-2">
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <h2 class="mb-5 text-lg font-semibold text-slate-900">Itens do orçamento</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[560px] text-left text-sm">
+          <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><tr><th class="pb-3 font-semibold">Item</th><th class="pb-3 text-right font-semibold">Qtd.</th><th class="pb-3 text-right font-semibold">Unitário</th><th class="pb-3 text-right font-semibold">Subtotal</th></tr></thead>
+          <tbody>
+            {% for item in items %}<tr class="border-b border-slate-100"><td class="py-4 pr-4"><strong class="block text-slate-900">{{ item['product_name'] }}</strong>{% if item['product_description'] %}<span class="mt-1 block whitespace-pre-wrap text-slate-500">{{ item['product_description'] }}</span>{% endif %}</td><td class="py-4 text-right">{{ item['quantity'] }}</td><td class="py-4 text-right">R$ {{ item['unit_price_cents'] | brl }}</td><td class="py-4 text-right font-semibold">R$ {{ item['line_total_cents'] | brl }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-5 flex items-center justify-between border-t border-slate-200 pt-5"><span class="font-medium text-slate-600">Total</span><strong class="text-2xl text-blue-700">R$ {{ quote['total_cents'] | brl }}</strong></div>
+    </section>
+    {% if quote['notes'] %}<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><h2 class="mb-3 text-lg font-semibold text-slate-900">Observações</h2><p class="whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{{ quote['notes'] }}</p></section>{% endif %}
+  </div>
+  <div class="space-y-6">
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <h2 class="mb-4 text-lg font-semibold text-slate-900">Cliente</h2>
+      <p class="font-semibold text-slate-900">{{ quote['client_name'] }}</p>
+      {% if quote['client_company'] %}<p class="mt-1 text-sm text-slate-500">{{ quote['client_company'] }}</p>{% endif %}
+      <p class="mt-4 break-all text-sm text-slate-600">{{ quote['client_email'] }}</p>
+      <p class="mt-1 text-sm text-slate-600">{{ quote['client_phone'] }}</p>
+      <a href="{{ url_for('quotes.client_history', client_id=quote['client_id']) }}" class="mt-5 inline-block text-sm font-semibold text-blue-700 hover:text-blue-800">Ver histórico do cliente →</a>
+    </section>
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <h2 class="mb-4 text-lg font-semibold text-slate-900">Status</h2>
+      <form method="post" action="{{ url_for('quotes.change_status', quote_id=quote['id']) }}" class="space-y-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="status" class="sr-only">Alterar status</label>
+        <select id="status" name="status" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+          {% for status in statuses %}<option value="{{ status }}" {% if status == quote['status'] %}selected{% endif %}>{{ status }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-700">Atualizar status</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -11,5 +11,6 @@
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
   {% block body %}{% endblock %}
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

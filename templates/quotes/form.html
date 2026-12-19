@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% from "partials/quote_row.html" import row %}
+{% block title %}Novo orçamento{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <a href="{{ url_for('quotes.index') }}" class="text-sm font-semibold text-blue-700 hover:text-blue-800">← Voltar para orçamentos</a>
+  <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Novo orçamento</h1>
+  <p class="mt-2 text-sm text-slate-500">Escolha um cliente e adicione os produtos ou serviços da proposta.</p>
+</div>
+{% if not clients or not products %}
+<div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+  Para criar um orçamento, cadastre pelo menos um
+  {% if not clients %}<a class="font-semibold underline" href="{{ url_for('clients.create') }}">cliente</a>{% else %}cliente{% endif %}
+  e um
+  {% if not products %}<a class="font-semibold underline" href="{{ url_for('products.create') }}">produto ou serviço</a>{% else %}produto ou serviço{% endif %}.
+</div>
+{% endif %}
+<form method="post" id="quote-form" class="max-w-5xl space-y-6">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <h2 class="mb-5 text-lg font-semibold text-slate-900">Cliente</h2>
+    <label for="client_id" class="mb-2 block text-sm font-medium text-slate-700">Selecione o cliente</label>
+    <select id="client_id" name="client_id" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+      <option value="">Escolha um cliente</option>
+      {% for client in clients %}<option value="{{ client['id'] }}" {% if selected_client|string == client['id']|string %}selected{% endif %}>{{ client['name'] }}{% if client['company'] %} · {{ client['company'] }}{% endif %}</option>{% endfor %}
+    </select>
+  </section>
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-lg font-semibold text-slate-900">Itens</h2>
+      <button type="button" id="add-quote-row" class="rounded-xl border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">+ Adicionar item</button>
+    </div>
+    <div id="quote-items" class="space-y-3">
+      {% for item in rows %}{{ row(item, products) }}{% endfor %}
+    </div>
+    <template id="quote-row-template">{{ row({'product_id': '', 'quantity': '1'}, products) }}</template>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+      <span class="text-sm font-medium text-slate-600">Total estimado</span>
+      <strong id="quote-total" class="text-2xl font-bold text-blue-700" aria-live="polite">R$ 0,00</strong>
+    </div>
+  </section>
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <label for="notes" class="mb-2 block text-sm font-medium text-slate-700">Observações adicionais</label>
+    <textarea id="notes" name="notes" rows="4" maxlength="2000" placeholder="Condições ou informações úteis para a proposta" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100">{{ notes }}</textarea>
+  </section>
+  <div class="flex flex-wrap items-center gap-3">
+    <button type="submit" {% if not clients or not products %}disabled{% endif %} class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none">Salvar orçamento</button>
+    <a href="{{ url_for('quotes.index') }}" class="rounded-xl px-5 py-3 text-sm font-medium text-slate-600 hover:bg-slate-100">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/quotes.js') }}" defer></script>{% endblock %}

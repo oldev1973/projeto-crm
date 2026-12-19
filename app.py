@@ -12,12 +12,18 @@ from werkzeug.serving import make_server
 from controllers.auth import auth, require_login
 from controllers.clients import clients
 from controllers.products import products
+from controllers.quotes import quotes
 from db import init_app
 from models.products import format_price
+from models.quotes import quote_counts, recent_quotes
 
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_TEMPLATE = ROOT / "config.example.py"
+
+
+def format_date(value):
+    return f"{value[8:10]}/{value[5:7]}/{value[:4]}" if value else ""
 
 
 def ensure_config(config_path):
@@ -48,12 +54,16 @@ def create_app(config_overrides=None, config_path=None):
     app.register_blueprint(auth)
     app.register_blueprint(clients)
     app.register_blueprint(products)
+    app.register_blueprint(quotes)
     app.before_request(require_login)
     app.jinja_env.filters["brl"] = format_price
+    app.jinja_env.filters["date_br"] = format_date
 
     @app.get("/")
     def index():
-        return render_template("dashboard.html")
+        return render_template(
+            "dashboard.html", counts=quote_counts(), recent=recent_quotes()
+        )
 
     return app
 
